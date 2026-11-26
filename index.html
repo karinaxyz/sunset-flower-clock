@@ -25,7 +25,7 @@
     width: 100%;
     height: 100%;
   }
-  .face { filter: drop-shadow(1.2vmin 1.8vmin 1.5vmin rgb(48 53 84 / 25%)); }
+  .face { filter: brightness(1.09) drop-shadow(1.2vmin 1.8vmin 1.5vmin rgb(48 53 84 / 25%)); }
   .glaze {
     mask-image: radial-gradient(circle closest-side at 49% 49.5%, transparent 53%, #000 60%);
     filter: var(--glaze, brightness(1));
@@ -44,7 +44,14 @@
     background: currentColor;
     transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-20.5cqi);
   }
-  .mark:nth-child(3n + 1) { width: 1.45cqi; height: 4.5cqi; }
+  .mark.number {
+    width: auto;
+    height: auto;
+    background: none;
+    font: 500 5.2cqi / 1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-20.5cqi) rotate(calc(-1 * var(--angle)));
+  }
   .hand {
     width: var(--width);
     height: var(--length);
@@ -94,6 +101,10 @@
   for (let hour = 0; hour < 12; hour += 1) {
     const mark = document.createElement('span');
     mark.className = 'mark';
+    if (hour % 3 === 0) {
+      mark.classList.add('number');
+      mark.textContent = hour || 12;
+    }
     mark.style.setProperty('--angle', (hour * 30) + 'deg');
     marks.append(mark);
   }
